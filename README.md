@@ -80,7 +80,7 @@ arrives, and takes an optional per-call timeout in milliseconds.
 | `connectSpectro(serial)` | `Connect` | `DeviceConnected` — not the `Connect` ack |
 | `disconnectSpectro(serial)` | `Disconnect` | `DeviceDisconnected` for that serial, including the `vi-connection-lost` the server tags a requested disconnect with; rejects on an errored `Disconnect` |
 | `scan(serial, timeout?, lab?, options?)` | `Scan` | `Scan` — one reading |
-| `multiModeScan(serial)` | `MultiModeScan` | `MultiModeScan` — one reading per measurement mode |
+| `multiModeScan(serial)` | `MultiModeScan` | `MultiModeScan` — one reading per color batch in the license (see [Multi-mode scans](#multi-mode-scans)) |
 | `setCalibration(serial, scans)` | `SetCalibration` | `calibration_result: "success"` |
 | `verify(serial, deviceType, white, second, third)` | `Verify` | `Verify` — per-tile `de` and `is_within_tolerance` |
 | `startBluetoothDiscovery()` / `stopBluetoothDiscovery()` | discovery | the acknowledgement |
@@ -183,6 +183,26 @@ only one of them, and a call that sends both throws `TypeError` before
 anything is sent. A device that does not support the requested mode scans in
 one it does. The server reads `reference_id`, not the `reference` key shown in
 the protocol docs. When a mode is set, the server ignores `reference_id`.
+
+### Multi-mode scans
+
+`multiModeScan()` takes one physical scan and returns a reading for each color
+batch in the device's license, sorted by `batch`. Batches containing `$$` are
+left out. How many come back depends on the device and its license, so pick a
+reading by its `batch`, not its position:
+
+```js
+const readings = await client.multiModeScan(serial);
+const m2 = readings.find((reading) => reading.batch === "cm2-2");
+```
+
+Only `cm2-0` (M0) to `cm2-3` (M3), on a Spectro 3 or Color Muse 3, carry a
+`measurement_mode`. The specular batches `s1-1` (specular excluded) and `s1-2`
+(specular included) have none.
+
+Servers up to 0.8.1 return one reading per measurement mode instead: no `s1-*`
+readings, and an empty array for any device other than a Spectro 3 or Color
+Muse 3.
 
 ### Reconnecting
 

@@ -579,6 +579,14 @@ export class DongleClient {
     );
   }
 
+  /**
+   * One physical scan, read as every color batch in the device's license.
+   *
+   * Readings are sorted by `batch` and their number depends on the license, so
+   * pick one by `batch`, not position. Batches containing `$$` are left out.
+   * Servers up to 0.8.1 return one reading per measurement mode instead, which
+   * is an empty array for any device other than a Spectro 3 or Color Muse 3.
+   */
   async multiModeScan(
     serial: string,
     timeoutMs = this.defaultTimeoutMs,

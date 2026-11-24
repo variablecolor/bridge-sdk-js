@@ -128,6 +128,10 @@ export interface ColorScan extends Partial<SpectrumJSON> {
   gloss?: GlossMeasurement | null;
   uv?: UVMeasurement | null;
   device_type: DeviceType;
+  /**
+   * The mode a `Scan` asked for. In a `MultiModeScan`, only on batches `cm2-0`
+   * (m0) to `cm2-3` (m3).
+   */
   measurement_mode?: string;
   field_calibration: FieldCalibrationReading;
   created_at: number;

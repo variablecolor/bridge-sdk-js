@@ -65,6 +65,33 @@ test("scan sends D65/TEN_DEGREE and resolves the ColorScan", async () => {
   await server.close();
 });
 
+test("multiModeScan resolves every batch unchanged, specular ones without a measurement_mode", async () => {
+  const readings: ColorScan[] = [
+    { ...scanFixture("SP3-0001"), batch: "cm2-0", measurement_mode: "m0" },
+    { ...scanFixture("SP3-0001"), batch: "s1-1" },
+  ];
+  const server = await startMockServer((command) =>
+    command.command === "MultiModeScan"
+      ? [{ event: "MultiModeScan", payload: readings }]
+      : [],
+  );
+  const client = new DongleClient({ port: server.port });
+  await client.connect();
+
+  const resolved = await client.multiModeScan("SP3-0001");
+
+  assert.deepEqual(server.received[0], {
+    command: "MultiModeScan",
+    parameters: {
+      serial: "SP3-0001",
+      lab: { illuminant: "D65", observer: "TEN_DEGREE" },
+    },
+  });
+  assert.deepEqual(resolved, readings);
+  client.close();
+  await server.close();
+});
+
 test("a second scan inside the 5s window rejects with the remaining wait", async () => {
   const server = await startMockServer((command) =>
     command.command === "Scan"
