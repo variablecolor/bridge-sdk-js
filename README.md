@@ -20,7 +20,7 @@ needs the path to it.
 ## Install
 
 ```bash
-npm install github:variablecolor/bridge-sdk-js#v0.5.0
+npm install github:variablecolor/bridge-sdk-js#v0.5.1
 ```
 
 Node 20 or newer. Both ESM and CommonJS builds are published.
