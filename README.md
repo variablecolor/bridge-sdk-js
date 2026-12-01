@@ -72,7 +72,7 @@ arrives, and takes an optional per-call timeout in milliseconds.
 
 | Method | Command | Resolves when |
 |---|---|---|
-| `getDongle()` | `GetDongle` | `GetDongle` — dongle status, firmware, id |
+| `getDongle()` | `GetDongle` | `GetDongle` — dongle status, firmware, id, Bridge serial (`dongle_serial`, server 0.8.3+) |
 | `getConfiguration()` | `GetConfiguration` | `GetConfiguration` — licensed serials and their device types |
 | `installLicense(path, overwrite?)` | `CopyLicense` | `CopyLicense` — reports which serial the file was for |
 | `deleteLicense(serial)` | `DeleteLicense` | `DeleteLicense` |

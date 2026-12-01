@@ -167,6 +167,11 @@ export interface DongleStatus {
   status: "connected" | "disconnected";
   firmware?: string;
   dongle_id?: string;
+  /**
+   * The Bridge's own serial, e.g. "070421F52E3C". Omitted until the Bridge
+   * reports it. Not an instrument serial (see `connected_devices[].serial`).
+   */
+  dongle_serial?: string;
   connected_devices?: APISpectroJSON[];
 }
 

@@ -10,7 +10,11 @@ test("getDongle resolves with the GetDongle payload", async () => {
       ? [
           {
             event: "GetDongle",
-            payload: { status: "connected", firmware: "1.4.2" },
+            payload: {
+              status: "connected",
+              firmware: "1.4.2",
+              dongle_serial: "070421F52E3C",
+            },
           },
         ]
       : [],
@@ -22,6 +26,7 @@ test("getDongle resolves with the GetDongle payload", async () => {
 
   assert.equal(status.status, "connected");
   assert.equal(status.firmware, "1.4.2");
+  assert.equal(status.dongle_serial, "070421F52E3C");
   client.close();
   await server.close();
 });
